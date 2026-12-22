@@ -4,7 +4,7 @@ import {
   ConflictException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { Repository, MoreThan } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 import { I18nService } from 'nestjs-i18n';
 import { UserEntity } from '../entities/user.entity';
@@ -20,6 +20,7 @@ import {
   CoinTransactionEntity,
   TransactionType,
 } from '../../coins/entities/coin-transaction.entity';
+import { DeletedAccountEntity } from '../../account-deletions/entities/deleted-account.entity';
 import { CreateUserDto } from '../dto/create-user.dto';
 import { UpdateProfileDto } from '../dto/update-profile.dto';
 import { AddLanguageDto } from '../dto/add-language.dto';
@@ -41,13 +42,36 @@ export class UsersService {
     private readonly walletRepository: Repository<WalletEntity>,
     @InjectRepository(CoinTransactionEntity)
     private readonly transactionRepository: Repository<CoinTransactionEntity>,
+    @InjectRepository(DeletedAccountEntity)
+    private readonly deletedAccountRepository: Repository<DeletedAccountEntity>,
     private readonly filesService: FilesService,
     private readonly i18n: I18nService,
   ) {}
 
   async create(createUserDto: CreateUserDto, lang = 'es'): Promise<UserEntity> {
+    const normalizedEmail = createUserDto.email.toLowerCase().trim();
+
+    const activeDeletion = await this.deletedAccountRepository.findOne({
+      where: {
+        email: normalizedEmail,
+        canReRegisterAt: MoreThan(new Date()),
+      },
+      order: { canReRegisterAt: 'DESC' },
+    });
+
+    if (activeDeletion) {
+      const msLeft = activeDeletion.canReRegisterAt.getTime() - Date.now();
+      const daysLeft = Math.max(1, Math.ceil(msLeft / (1000 * 60 * 60 * 24)));
+      throw new ConflictException(
+        await this.i18n.t('errors.account_deletions.reregister_cooldown', {
+          lang,
+          args: { days: daysLeft },
+        }),
+      );
+    }
+
     const existing = await this.userRepository.findOne({
-      where: { email: createUserDto.email.toLowerCase() },
+      where: { email: normalizedEmail },
     });
 
     if (existing) {

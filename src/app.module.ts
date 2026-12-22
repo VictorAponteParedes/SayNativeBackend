@@ -18,6 +18,7 @@ import { ChatsModule } from './modules/chats/chats.module';
 import { TranslationsModule } from './modules/translations/translations.module';
 import { ModerationModule } from './modules/moderation/moderation.module';
 import { SupportModule } from './modules/support/support.module';
+import { AccountDeletionsModule } from './modules/account-deletions/account-deletions.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
@@ -76,6 +77,7 @@ import { AppService } from './app.service';
     TranslationsModule,
     ModerationModule,
     SupportModule,
+    AccountDeletionsModule,
   ],
   controllers: [AppController],
   providers: [

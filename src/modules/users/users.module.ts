@@ -6,6 +6,7 @@ import { UserSettingsEntity } from './entities/user-settings.entity';
 import { UserStatsEntity } from './entities/user-stats.entity';
 import { WalletEntity } from '../coins/entities/wallet.entity';
 import { CoinTransactionEntity } from '../coins/entities/coin-transaction.entity';
+import { DeletedAccountEntity } from '../account-deletions/entities/deleted-account.entity';
 import { UsersService } from './services/users.service';
 import { UsersController } from './controllers/users.controller';
 import { FilesModule } from '../files/files.module';
@@ -19,6 +20,7 @@ import { FilesModule } from '../files/files.module';
       UserStatsEntity,
       WalletEntity,
       CoinTransactionEntity,
+      DeletedAccountEntity,
     ]),
     FilesModule,
   ],
