@@ -17,6 +17,7 @@ import { CoinsModule } from './modules/coins/coins.module';
 import { ChatsModule } from './modules/chats/chats.module';
 import { TranslationsModule } from './modules/translations/translations.module';
 import { ModerationModule } from './modules/moderation/moderation.module';
+import { SupportModule } from './modules/support/support.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
@@ -74,6 +75,7 @@ import { AppService } from './app.service';
     ChatsModule,
     TranslationsModule,
     ModerationModule,
+    SupportModule,
   ],
   controllers: [AppController],
   providers: [

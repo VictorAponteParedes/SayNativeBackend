@@ -61,5 +61,14 @@
     "quota_exceeded": "Le service de traduction a atteint la limite mensuelle gratuite.",
     "translation_failed": "Impossible de terminer la traduction pour le moment.",
     "invalid_target_lang": "La langue cible fournie est invalide."
+  },
+  "support": {
+    "missing_user_id": "L'en-tête x-user-id est requis.",
+    "user_not_found": "L'utilisateur spécifié n'existe pas.",
+    "invalid_category": "La catégorie sélectionnée n'est pas valide.",
+    "message_must_be_string": "Le message doit être un texte valide.",
+    "message_required": "Le message est obligatoire.",
+    "message_min_length": "Le message doit comporter au moins 10 caractères.",
+    "message_max_length": "Le message ne peut pas dépasser 1000 caractères."
   }
 }

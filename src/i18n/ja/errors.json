@@ -61,5 +61,14 @@
     "quota_exceeded": "翻訳サービスが無料枠の上限に達しました。",
     "translation_failed": "現在翻訳を完了できませんでした。",
     "invalid_target_lang": "指定された翻訳先言語が無効です。"
+  },
+  "support": {
+    "missing_user_id": "x-user-id ヘッダーが必要です。",
+    "user_not_found": "指定されたユーザーが存在しません。",
+    "invalid_category": "選択されたカテゴリは無効です。",
+    "message_must_be_string": "メッセージは有効なテキストである必要があります。",
+    "message_required": "メッセージは必須です。",
+    "message_min_length": "メッセージは10文字以上である必要があります。",
+    "message_max_length": "メッセージは1000文字以内である必要があります。"
   }
 }

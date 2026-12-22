@@ -61,5 +61,14 @@
     "quota_exceeded": "Translation service has reached the free monthly limit.",
     "translation_failed": "Could not complete translation at this time.",
     "invalid_target_lang": "The provided target language is invalid."
+  },
+  "support": {
+    "missing_user_id": "The x-user-id header is required.",
+    "user_not_found": "The specified user does not exist.",
+    "invalid_category": "The selected category is invalid.",
+    "message_must_be_string": "The message must be valid text.",
+    "message_required": "The message is required.",
+    "message_min_length": "The message must be at least 10 characters long.",
+    "message_max_length": "The message cannot exceed 1000 characters."
   }
 }
