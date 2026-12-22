@@ -29,7 +29,8 @@
     "unauthorized": "Não autorizado. Token de acesso inválido ou sessão expirada."
   },
   "calls": {
-    "reputation_too_low": "Este usuário aceita apenas chamadas de parceiros com avaliação superior a 4.0 estrelas."
+    "reputation_too_low": "Este usuário aceita apenas chamadas de parceiros com avaliação superior a 4.0 estrelas.",
+    "user_blocked": "Não é possível realizar chamadas com este usuário devido a um bloqueio."
   },
   "coins": {
     "missing_user_id": "O cabeçalho x-user-id é obrigatório.",

@@ -29,7 +29,8 @@
     "unauthorized": "Non autorisé. Jeton d'accès invalide ou session expirée."
   },
   "calls": {
-    "reputation_too_low": "Cet utilisateur n'accepte que les appels de partenaires ayant une note supérieure à 4,0 étoiles."
+    "reputation_too_low": "Cet utilisateur n'accepte que les appels de partenaires ayant une note supérieure à 4,0 étoiles.",
+    "user_blocked": "Impossible de passer un appel avec cet utilisateur en raison d'un blocage."
   },
   "coins": {
     "missing_user_id": "L'en-tête x-user-id est requis.",

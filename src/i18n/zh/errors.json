@@ -29,7 +29,8 @@
     "unauthorized": "未授權。訪問令牌無效或會話已過期。"
   },
   "calls": {
-    "reputation_too_low": "此用戶僅接受評分高於 4.0 星的夥伴來電。"
+    "reputation_too_low": "此用戶僅接受評分高於 4.0 星的夥伴來電。",
+    "user_blocked": "由於存在屏蔽關係，無法與該用戶進行通話。"
   },
   "coins": {
     "missing_user_id": "缺少 x-user-id 標頭。",

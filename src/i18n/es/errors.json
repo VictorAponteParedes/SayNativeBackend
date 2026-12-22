@@ -34,7 +34,8 @@
     "invalid_call_type": "El tipo de llamada debe ser 'video' o 'audio'.",
     "rate_must_be_integer": "La tarifa por minuto debe ser un número entero.",
     "min_rate": "La tarifa por minuto debe ser de al menos 1 moneda.",
-    "reputation_too_low": "Este usuario solo acepta llamadas de compañeros con valoración superior a 4.0 estrellas."
+    "reputation_too_low": "Este usuario solo acepta llamadas de compañeros con valoración superior a 4.0 estrellas.",
+    "user_blocked": "No es posible realizar llamadas con este usuario debido a un bloqueo."
   },
   "coins": {
     "missing_user_id": "El encabezado x-user-id es requerido.",

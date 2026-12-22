@@ -14,6 +14,7 @@ import {
 } from '../entities/call-session.entity';
 import { UserSettingsEntity } from '../../users/entities/user-settings.entity';
 import { UserStatsEntity } from '../../users/entities/user-stats.entity';
+import { ModerationService } from '../../moderation/services/moderation.service';
 import { CallCompletedEvent } from '../events/call-completed.event';
 import { IceServerConfig } from '../interfaces/call.interface';
 
@@ -26,6 +27,7 @@ export class CallsService {
     private readonly userSettingsRepository: Repository<UserSettingsEntity>,
     @InjectRepository(UserStatsEntity)
     private readonly userStatsRepository: Repository<UserStatsEntity>,
+    private readonly moderationService: ModerationService,
     private readonly eventEmitter: EventEmitter2,
     private readonly i18n: I18nService,
   ) {}
@@ -64,6 +66,16 @@ export class CallsService {
     ratePerMinute = 10,
     lang = 'es',
   ): Promise<CallSessionEntity> {
+    const isBlocked = await this.moderationService.isBlocked(
+      callerId,
+      receiverId,
+    );
+    if (isBlocked) {
+      throw new ForbiddenException(
+        await this.i18n.t('errors.calls.user_blocked', { lang }),
+      );
+    }
+
     const isBusy = await this.checkIfUserIsBusy(receiverId);
     if (isBusy) {
       const message = await this.i18n.t('calls.user_busy', { lang });

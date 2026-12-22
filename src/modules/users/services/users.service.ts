@@ -21,6 +21,7 @@ import {
   TransactionType,
 } from '../../coins/entities/coin-transaction.entity';
 import { DeletedAccountEntity } from '../../account-deletions/entities/deleted-account.entity';
+import { UserBlockEntity } from '../../moderation/entities/user-block.entity';
 import { CreateUserDto } from '../dto/create-user.dto';
 import { UpdateProfileDto } from '../dto/update-profile.dto';
 import { AddLanguageDto } from '../dto/add-language.dto';
@@ -44,6 +45,8 @@ export class UsersService {
     private readonly transactionRepository: Repository<CoinTransactionEntity>,
     @InjectRepository(DeletedAccountEntity)
     private readonly deletedAccountRepository: Repository<DeletedAccountEntity>,
+    @InjectRepository(UserBlockEntity)
+    private readonly userBlockRepository: Repository<UserBlockEntity>,
     private readonly filesService: FilesService,
     private readonly i18n: I18nService,
   ) {}
@@ -351,6 +354,28 @@ export class UsersService {
 
     if (excludeUserId && this.isValidUuid(excludeUserId)) {
       query.where('user.id != :excludeUserId', { excludeUserId });
+
+      const blocks = await this.userBlockRepository.find({
+        where: [
+          { blockerId: excludeUserId },
+          { blockedId: excludeUserId },
+        ],
+        select: { blockerId: true, blockedId: true },
+      });
+
+      const blockedUserIds = Array.from(
+        new Set(
+          blocks.map((b) =>
+            b.blockerId === excludeUserId ? b.blockedId : b.blockerId,
+          ),
+        ),
+      );
+
+      if (blockedUserIds.length > 0) {
+        query.andWhere('user.id NOT IN (:...blockedUserIds)', {
+          blockedUserIds,
+        });
+      }
     }
 
     const users = await query.getMany();
