@@ -33,7 +33,8 @@
     "invalid_receiver_id": "El identificador del receptor no es un UUID válido.",
     "invalid_call_type": "El tipo de llamada debe ser 'video' o 'audio'.",
     "rate_must_be_integer": "La tarifa por minuto debe ser un número entero.",
-    "min_rate": "La tarifa por minuto debe ser de al menos 1 moneda."
+    "min_rate": "La tarifa por minuto debe ser de al menos 1 moneda.",
+    "reputation_too_low": "Este usuario solo acepta llamadas de compañeros con valoración superior a 4.0 estrellas."
   },
   "coins": {
     "missing_user_id": "El encabezado x-user-id es requerido.",

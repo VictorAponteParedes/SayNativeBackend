@@ -28,6 +28,9 @@
     "refresh_token_required": "Le refresh token est requis.",
     "unauthorized": "Non autorisé. Jeton d'accès invalide ou session expirée."
   },
+  "calls": {
+    "reputation_too_low": "Cet utilisateur n'accepte que les appels de partenaires ayant une note supérieure à 4,0 étoiles."
+  },
   "coins": {
     "missing_user_id": "L'en-tête x-user-id est requis.",
     "invalid_package": "Identifiant de pack de pièces invalide.",

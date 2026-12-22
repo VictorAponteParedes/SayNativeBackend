@@ -28,6 +28,9 @@
     "refresh_token_required": "リフレッシュトークンは必須です。",
     "unauthorized": "認証されていません。アクセストークンが無効か期限切れです。"
   },
+  "calls": {
+    "reputation_too_low": "このユーザーは評価4.0以上のパートナーからの通話のみ受け付けています。"
+  },
   "coins": {
     "missing_user_id": "x-user-id ヘッダーが必要です。",
     "invalid_package": "無効なコインパッケージ識別子です。",

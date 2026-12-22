@@ -28,6 +28,9 @@
     "refresh_token_required": "Refresh token is required.",
     "unauthorized": "Unauthorized. Invalid access token or expired session."
   },
+  "calls": {
+    "reputation_too_low": "This user only accepts calls from peers with a rating above 4.0 stars."
+  },
   "coins": {
     "missing_user_id": "The x-user-id header is required.",
     "invalid_package": "Invalid coin package identifier.",

@@ -28,6 +28,9 @@
     "refresh_token_required": "必須提供刷新令牌。",
     "unauthorized": "未授權。訪問令牌無效或會話已過期。"
   },
+  "calls": {
+    "reputation_too_low": "此用戶僅接受評分高於 4.0 星的夥伴來電。"
+  },
   "coins": {
     "missing_user_id": "缺少 x-user-id 標頭。",
     "invalid_package": "無效的硬幣包識別碼。",

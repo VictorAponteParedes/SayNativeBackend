@@ -28,6 +28,9 @@
     "refresh_token_required": "O refresh token é obrigatório.",
     "unauthorized": "Não autorizado. Token de acesso inválido ou sessão expirada."
   },
+  "calls": {
+    "reputation_too_low": "Este usuário aceita apenas chamadas de parceiros com avaliação superior a 4.0 estrelas."
+  },
   "coins": {
     "missing_user_id": "O cabeçalho x-user-id é obrigatório.",
     "invalid_package": "Identificador de pacote de moedas inválido.",
