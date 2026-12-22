@@ -62,10 +62,23 @@ export class UpdateProfileDto {
   @IsOptional()
   earningRatePerMin?: number;
 
-  @ApiPropertyOptional({ example: 20, minimum: 1, maximum: 100 })
-  @IsInt({ message: 'errors.users.rate_must_be_integer' })
-  @Min(1, { message: 'errors.users.rate_min' })
-  @Max(100, { message: 'errors.users.rate_max' })
+  @ApiPropertyOptional({ example: false })
+  @IsBoolean()
   @IsOptional()
-  learningCostPerMin?: number;
+  hideAge?: boolean;
+
+  @ApiPropertyOptional({ example: false })
+  @IsBoolean()
+  @IsOptional()
+  reputationFilter?: boolean;
+
+  @ApiPropertyOptional({ example: true })
+  @IsBoolean()
+  @IsOptional()
+  readReceipts?: boolean;
+
+  @ApiPropertyOptional({ example: false })
+  @IsBoolean()
+  @IsOptional()
+  acceptedPromotions?: boolean;
 }

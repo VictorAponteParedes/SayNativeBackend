@@ -28,11 +28,8 @@ export class UserSettingsEntity {
   @Column({ type: 'boolean', default: false })
   isAvailableToTeach: boolean;
 
-  @Column({ type: 'smallint', default: 7 })
-  earningRatePerMin: number;
-
   @Column({ type: 'smallint', default: 10 })
-  learningCostPerMin: number;
+  earningRatePerMin: number;
 
   @Column({ type: 'boolean', default: false })
   acceptedTerms: boolean;
@@ -42,6 +39,15 @@ export class UserSettingsEntity {
 
   @Column({ type: 'boolean', default: false })
   acceptedPromotions: boolean;
+
+  @Column({ type: 'boolean', default: false })
+  hideAge: boolean;
+
+  @Column({ type: 'boolean', default: false })
+  reputationFilter: boolean;
+
+  @Column({ type: 'boolean', default: true })
+  readReceipts: boolean;
 
   @CreateDateColumn({ type: 'timestamp with time zone' })
   createdAt: Date;

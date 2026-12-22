@@ -101,8 +101,7 @@ export class UsersService {
       termsAcceptedAt: createUserDto.acceptedTerms ? new Date() : null,
       acceptedPromotions: createUserDto.acceptedPromotions ?? false,
       isAvailableToTeach: false,
-      earningRatePerMin: 7,
-      learningCostPerMin: 10,
+      earningRatePerMin: 10,
     });
     await this.userSettingsRepository.save(settings);
 
@@ -227,35 +226,54 @@ export class UsersService {
     const {
       isAvailableToTeach,
       earningRatePerMin,
-      learningCostPerMin,
+      hideAge,
+      reputationFilter,
+      readReceipts,
+      acceptedPromotions,
       ...userFields
     } = updateDto;
 
     Object.assign(user, userFields);
     await this.userRepository.save(user);
 
-    const resolvedRate = earningRatePerMin ?? learningCostPerMin;
+    const hasSettingsUpdate =
+      isAvailableToTeach !== undefined ||
+      earningRatePerMin !== undefined ||
+      hideAge !== undefined ||
+      reputationFilter !== undefined ||
+      readReceipts !== undefined ||
+      acceptedPromotions !== undefined;
 
-    if (isAvailableToTeach !== undefined || resolvedRate !== undefined) {
+    if (hasSettingsUpdate) {
       if (user.settings) {
         if (isAvailableToTeach !== undefined) {
           user.settings.isAvailableToTeach = isAvailableToTeach;
         }
-        if (resolvedRate !== undefined) {
-          user.settings.earningRatePerMin = resolvedRate;
-          user.settings.learningCostPerMin = resolvedRate;
+        if (earningRatePerMin !== undefined) {
+          user.settings.earningRatePerMin = earningRatePerMin;
+        }
+        if (hideAge !== undefined) {
+          user.settings.hideAge = hideAge;
+        }
+        if (reputationFilter !== undefined) {
+          user.settings.reputationFilter = reputationFilter;
+        }
+        if (readReceipts !== undefined) {
+          user.settings.readReceipts = readReceipts;
+        }
+        if (acceptedPromotions !== undefined) {
+          user.settings.acceptedPromotions = acceptedPromotions;
         }
         await this.userSettingsRepository.save(user.settings);
       } else {
         const newSettings = this.userSettingsRepository.create({
           userId: user.id,
           isAvailableToTeach: isAvailableToTeach ?? false,
-          ...(resolvedRate !== undefined
-            ? {
-                earningRatePerMin: resolvedRate,
-                learningCostPerMin: resolvedRate,
-              }
-            : {}),
+          ...(earningRatePerMin !== undefined ? { earningRatePerMin } : {}),
+          ...(hideAge !== undefined ? { hideAge } : {}),
+          ...(reputationFilter !== undefined ? { reputationFilter } : {}),
+          ...(readReceipts !== undefined ? { readReceipts } : {}),
+          ...(acceptedPromotions !== undefined ? { acceptedPromotions } : {}),
         });
         await this.userSettingsRepository.save(newSettings);
       }
@@ -335,7 +353,13 @@ export class UsersService {
       query.where('user.id != :excludeUserId', { excludeUserId });
     }
 
-    return await query.getMany();
+    const users = await query.getMany();
+    return users.map((u) => {
+      if (u.settings?.hideAge) {
+        u.birthDate = null;
+      }
+      return u;
+    });
   }
 
   async toggleTeachingMode(

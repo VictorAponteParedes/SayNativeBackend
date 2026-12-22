@@ -2,6 +2,7 @@ import {
   Injectable,
   NotFoundException,
   ConflictException,
+  ForbiddenException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -12,6 +13,7 @@ import {
   CallSessionStatus,
 } from '../entities/call-session.entity';
 import { UserSettingsEntity } from '../../users/entities/user-settings.entity';
+import { UserStatsEntity } from '../../users/entities/user-stats.entity';
 import { CallCompletedEvent } from '../events/call-completed.event';
 import { IceServerConfig } from '../interfaces/call.interface';
 
@@ -22,6 +24,8 @@ export class CallsService {
     private readonly callSessionRepository: Repository<CallSessionEntity>,
     @InjectRepository(UserSettingsEntity)
     private readonly userSettingsRepository: Repository<UserSettingsEntity>,
+    @InjectRepository(UserStatsEntity)
+    private readonly userStatsRepository: Repository<UserStatsEntity>,
     private readonly eventEmitter: EventEmitter2,
     private readonly i18n: I18nService,
   ) {}
@@ -69,10 +73,22 @@ export class CallsService {
     const receiverSettings = await this.userSettingsRepository.findOne({
       where: { userId: receiverId },
     });
+
+    if (receiverSettings?.reputationFilter) {
+      const callerStats = await this.userStatsRepository.findOne({
+        where: { userId: callerId },
+        select: { rating: true },
+      });
+      const callerRating = Number(callerStats?.rating ?? 5.0);
+      if (callerRating < 4.0) {
+        throw new ForbiddenException(
+          await this.i18n.t('errors.calls.reputation_too_low', { lang }),
+        );
+      }
+    }
+
     const authoritativeRate =
-      receiverSettings?.earningRatePerMin ??
-      receiverSettings?.learningCostPerMin ??
-      ratePerMinute;
+      receiverSettings?.earningRatePerMin ?? ratePerMinute;
 
     const session = this.callSessionRepository.create({
       callerId,

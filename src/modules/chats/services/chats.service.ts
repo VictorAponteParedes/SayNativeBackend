@@ -17,6 +17,7 @@ import {
 import { CreateRoomDto } from '../dto/create-room.dto';
 import { SendMessageDto } from '../dto/send-message.dto';
 import { UserEntity } from '../../users/entities/user.entity';
+import { UserSettingsEntity } from '../../users/entities/user-settings.entity';
 import { ModerationService } from '../../moderation/services/moderation.service';
 
 @Injectable()
@@ -30,6 +31,8 @@ export class ChatsService {
     private readonly messageRepository: Repository<ChatMessageEntity>,
     @InjectRepository(UserEntity)
     private readonly userRepository: Repository<UserEntity>,
+    @InjectRepository(UserSettingsEntity)
+    private readonly userSettingsRepository: Repository<UserSettingsEntity>,
     private readonly moderationService: ModerationService,
     private readonly i18n: I18nService,
     private readonly eventEmitter: EventEmitter2,
@@ -166,7 +169,7 @@ export class ChatsService {
         unreadCount: unreadCount || 0,
         isRead: unreadCount === 0,
         messageType: room.lastMessageText?.includes('🎙️') ? 'audio' : 'text',
-        ratePerMinute: partner?.settings?.learningCostPerMin ?? 10,
+        ratePerMinute: partner?.settings?.earningRatePerMin ?? 10,
       };
     });
 
@@ -417,6 +420,16 @@ export class ChatsService {
       room.unreadCountUserTwo = 0;
     }
     await this.roomRepository.save(room);
+
+    const readerSettings = await this.userSettingsRepository.findOne({
+      where: { userId },
+      select: { readReceipts: true },
+    });
+    const readReceiptsEnabled = readerSettings?.readReceipts ?? true;
+
+    if (!readReceiptsEnabled) {
+      return;
+    }
 
     const readAt = new Date();
     await this.messageRepository
