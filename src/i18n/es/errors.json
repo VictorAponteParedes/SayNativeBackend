@@ -77,5 +77,13 @@
     "message_required": "El mensaje es obligatorio.",
     "message_min_length": "El mensaje debe tener al menos 10 caracteres.",
     "message_max_length": "El mensaje no puede superar los 1000 caracteres."
+  },
+  "account_deletions": {
+    "missing_user_id": "El encabezado x-user-id es requerido.",
+    "user_not_found": "El usuario especificado no existe.",
+    "invalid_reason": "El motivo seleccionado no es válido.",
+    "details_must_be_string": "El comentario adicional debe ser texto válido.",
+    "details_max_length": "El comentario adicional no puede superar los 500 caracteres.",
+    "reregister_cooldown": "Este correo perteneció a una cuenta eliminada recientemente. Podrás volver a registrarte en {{days}} días."
   }
 }

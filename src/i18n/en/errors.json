@@ -70,5 +70,13 @@
     "message_required": "The message is required.",
     "message_min_length": "The message must be at least 10 characters long.",
     "message_max_length": "The message cannot exceed 1000 characters."
+  },
+  "account_deletions": {
+    "missing_user_id": "The x-user-id header is required.",
+    "user_not_found": "The specified user does not exist.",
+    "invalid_reason": "The selected reason is invalid.",
+    "details_must_be_string": "Additional feedback must be valid text.",
+    "details_max_length": "Additional feedback cannot exceed 500 characters.",
+    "reregister_cooldown": "This email belonged to a recently deleted account. You can register again in {{days}} days."
   }
 }
