@@ -11,6 +11,7 @@ import {
   CallSessionEntity,
   CallSessionStatus,
 } from '../entities/call-session.entity';
+import { UserSettingsEntity } from '../../users/entities/user-settings.entity';
 import { CallCompletedEvent } from '../events/call-completed.event';
 import { IceServerConfig } from '../interfaces/call.interface';
 
@@ -19,6 +20,8 @@ export class CallsService {
   constructor(
     @InjectRepository(CallSessionEntity)
     private readonly callSessionRepository: Repository<CallSessionEntity>,
+    @InjectRepository(UserSettingsEntity)
+    private readonly userSettingsRepository: Repository<UserSettingsEntity>,
     private readonly eventEmitter: EventEmitter2,
     private readonly i18n: I18nService,
   ) {}
@@ -63,11 +66,19 @@ export class CallsService {
       throw new ConflictException(message);
     }
 
+    const receiverSettings = await this.userSettingsRepository.findOne({
+      where: { userId: receiverId },
+    });
+    const authoritativeRate =
+      receiverSettings?.earningRatePerMin ??
+      receiverSettings?.learningCostPerMin ??
+      ratePerMinute;
+
     const session = this.callSessionRepository.create({
       callerId,
       receiverId,
       callType,
-      ratePerMinute,
+      ratePerMinute: authoritativeRate,
       status: CallSessionStatus.INITIATED,
     });
 

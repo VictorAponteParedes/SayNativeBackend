@@ -12,7 +12,10 @@
     "invalid_language_name": "El nombre del idioma no es válido.",
     "invalid_language_type": "El tipo de idioma debe ser NATIVE o LEARNING.",
     "terms_must_be_accepted": "Debes aceptar los Términos de Servicio y la Política de Privacidad para registrarte.",
-    "terms_must_be_boolean": "La aceptación de términos debe ser un valor booleano."
+    "terms_must_be_boolean": "La aceptación de términos debe ser un valor booleano.",
+    "rate_must_be_integer": "La tarifa por minuto debe ser un número entero positivo.",
+    "rate_min": "La tarifa mínima es de 1 moneda por minuto.",
+    "rate_max": "La tarifa máxima permitida es de 100 monedas por minuto."
   },
   "files": {
     "invalid_type": "El tipo de archivo especificado no es válido."

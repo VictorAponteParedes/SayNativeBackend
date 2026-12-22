@@ -12,7 +12,10 @@
     "invalid_language_name": "Language name is invalid.",
     "invalid_language_type": "Language type must be either NATIVE or LEARNING.",
     "terms_must_be_accepted": "You must accept the Terms of Service and Privacy Policy to register.",
-    "terms_must_be_boolean": "Terms acceptance must be a boolean value."
+    "terms_must_be_boolean": "Terms acceptance must be a boolean value.",
+    "rate_must_be_integer": "The rate per minute must be a positive integer.",
+    "rate_min": "The minimum rate is 1 coin per minute.",
+    "rate_max": "The maximum allowed rate is 100 coins per minute."
   },
   "files": {
     "invalid_type": "The specified file type is invalid."

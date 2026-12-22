@@ -5,6 +5,9 @@ import {
   MaxLength,
   IsOptional,
   IsBoolean,
+  IsInt,
+  Min,
+  Max,
 } from 'class-validator';
 import { ApiPropertyOptional } from '@nestjs/swagger';
 
@@ -51,4 +54,18 @@ export class UpdateProfileDto {
   @IsBoolean()
   @IsOptional()
   isAvailableToTeach?: boolean;
+
+  @ApiPropertyOptional({ example: 20, minimum: 1, maximum: 100 })
+  @IsInt({ message: 'errors.users.rate_must_be_integer' })
+  @Min(1, { message: 'errors.users.rate_min' })
+  @Max(100, { message: 'errors.users.rate_max' })
+  @IsOptional()
+  earningRatePerMin?: number;
+
+  @ApiPropertyOptional({ example: 20, minimum: 1, maximum: 100 })
+  @IsInt({ message: 'errors.users.rate_must_be_integer' })
+  @Min(1, { message: 'errors.users.rate_min' })
+  @Max(100, { message: 'errors.users.rate_max' })
+  @IsOptional()
+  learningCostPerMin?: number;
 }

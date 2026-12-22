@@ -12,7 +12,10 @@
     "invalid_language_name": "Le nom de la langue n'est pas valide.",
     "invalid_language_type": "Le type de langue doit être NATIVE ou LEARNING.",
     "terms_must_be_accepted": "Vous devez accepter les Conditions d'utilisation et la Politique de confidentialité pour vous inscrire.",
-    "terms_must_be_boolean": "L'acceptation des conditions doit être une valeur booléenne."
+    "terms_must_be_boolean": "L'acceptation des conditions doit être une valeur booléenne.",
+    "rate_must_be_integer": "Le tarif à la minute doit être un nombre entier positif.",
+    "rate_min": "Le tarif minimum est de 1 pièce par minute.",
+    "rate_max": "Le tarif maximum autorisé est de 100 pièces par minute."
   },
   "files": {
     "invalid_type": "Le type de fichier spécifié n'est pas valide."

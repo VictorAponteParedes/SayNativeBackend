@@ -12,7 +12,10 @@
     "invalid_language_name": "言語名が無効です。",
     "invalid_language_type": "言語タイプは NATIVE または LEARNING である必要があります。",
     "terms_must_be_accepted": "登録するには利用規約とプライバシーポリシーに同意する必要があります。",
-    "terms_must_be_boolean": "利用規約への同意はブール値である必要があります。"
+    "terms_must_be_boolean": "利用規約への同意はブール値である必要があります。",
+    "rate_must_be_integer": "1分あたりの料金は正の整数である必要があります。",
+    "rate_min": "最低料金は1分あたり1コインです。",
+    "rate_max": "最高料金は1分あたり100コインです。"
   },
   "files": {
     "invalid_type": "指定されたファイルタイプは無効です。"

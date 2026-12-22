@@ -200,19 +200,38 @@ export class UsersService {
   ): Promise<UserEntity> {
     const user = await this.findById(userId, lang);
 
-    const { isAvailableToTeach, ...userFields } = updateDto;
+    const {
+      isAvailableToTeach,
+      earningRatePerMin,
+      learningCostPerMin,
+      ...userFields
+    } = updateDto;
 
     Object.assign(user, userFields);
     await this.userRepository.save(user);
 
-    if (isAvailableToTeach !== undefined) {
+    const resolvedRate = earningRatePerMin ?? learningCostPerMin;
+
+    if (isAvailableToTeach !== undefined || resolvedRate !== undefined) {
       if (user.settings) {
-        user.settings.isAvailableToTeach = isAvailableToTeach;
+        if (isAvailableToTeach !== undefined) {
+          user.settings.isAvailableToTeach = isAvailableToTeach;
+        }
+        if (resolvedRate !== undefined) {
+          user.settings.earningRatePerMin = resolvedRate;
+          user.settings.learningCostPerMin = resolvedRate;
+        }
         await this.userSettingsRepository.save(user.settings);
       } else {
         const newSettings = this.userSettingsRepository.create({
           userId: user.id,
-          isAvailableToTeach,
+          isAvailableToTeach: isAvailableToTeach ?? false,
+          ...(resolvedRate !== undefined
+            ? {
+                earningRatePerMin: resolvedRate,
+                learningCostPerMin: resolvedRate,
+              }
+            : {}),
         });
         await this.userSettingsRepository.save(newSettings);
       }

@@ -12,7 +12,10 @@
     "invalid_language_name": "語言名稱無效。",
     "invalid_language_type": "語言類型必須為 NATIVE 或 LEARNING。",
     "terms_must_be_accepted": "您必須接受服務條款和隱私政策才能註冊。",
-    "terms_must_be_boolean": "接受條款必須為布林值。"
+    "terms_must_be_boolean": "接受條款必須為布林值。",
+    "rate_must_be_integer": "每分鐘費率必須為正整數。",
+    "rate_min": "最低費率為每分鐘 1 枚硬幣。",
+    "rate_max": "最高允許費率為每分鐘 100 枚硬幣。"
   },
   "files": {
     "invalid_type": "指定的檔案類型無效。"
