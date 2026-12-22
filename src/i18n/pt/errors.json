@@ -82,5 +82,9 @@
     "details_must_be_string": "O comentário adicional deve ser um texto válido.",
     "details_max_length": "O comentário adicional não pode exceder 500 caracteres.",
     "reregister_cooldown": "Este e-mail pertenceu a uma conta excluída recentemente. Você poderá se cadastrar novamente em {{days}} dias."
+  },
+  "notifications": {
+    "missing_user_id": "O cabeçalho x-user-id é obrigatório.",
+    "not_found": "A notificação não foi encontrada."
   }
 }

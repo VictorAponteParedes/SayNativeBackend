@@ -19,6 +19,7 @@ import { TranslationsModule } from './modules/translations/translations.module';
 import { ModerationModule } from './modules/moderation/moderation.module';
 import { SupportModule } from './modules/support/support.module';
 import { AccountDeletionsModule } from './modules/account-deletions/account-deletions.module';
+import { NotificationsModule } from './modules/notifications/notifications.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
@@ -78,6 +79,7 @@ import { AppService } from './app.service';
     ModerationModule,
     SupportModule,
     AccountDeletionsModule,
+    NotificationsModule,
   ],
   controllers: [AppController],
   providers: [

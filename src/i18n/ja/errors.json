@@ -82,5 +82,9 @@
     "details_must_be_string": "追加コメントは有効なテキストである必要があります。",
     "details_max_length": "追加コメントは500文字以内である必要があります。",
     "reregister_cooldown": "このメールアドレスは最近削除されたアカウントのものです。{{days}}日後に再度登録できます。"
+  },
+  "notifications": {
+    "missing_user_id": "x-user-id ヘッダーが必要です。",
+    "not_found": "通知が見つかりませんでした。"
   }
 }

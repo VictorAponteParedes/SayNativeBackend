@@ -82,5 +82,9 @@
     "details_must_be_string": "補充說明必須為有效文字。",
     "details_max_length": "補充說明不能超過 500 個字元。",
     "reregister_cooldown": "此電子郵件屬於最近刪除的帳號，您可在 {{days}} 天後重新註冊。"
+  },
+  "notifications": {
+    "missing_user_id": "缺少 x-user-id 標頭。",
+    "not_found": "未找到該通知。"
   }
 }

@@ -82,5 +82,9 @@
     "details_must_be_string": "Le commentaire supplémentaire doit être un texte valide.",
     "details_max_length": "Le commentaire supplémentaire ne peut pas dépasser 500 caractères.",
     "reregister_cooldown": "Cet e-mail appartenait à un compte récemment supprimé. Vous pourrez vous réinscrire dans {{days}} jours."
+  },
+  "notifications": {
+    "missing_user_id": "L'en-tête x-user-id est requis.",
+    "not_found": "La notification est introuvable."
   }
 }

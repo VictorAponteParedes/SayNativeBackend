@@ -82,5 +82,9 @@
     "details_must_be_string": "Additional feedback must be valid text.",
     "details_max_length": "Additional feedback cannot exceed 500 characters.",
     "reregister_cooldown": "This email belonged to a recently deleted account. You can register again in {{days}} days."
+  },
+  "notifications": {
+    "missing_user_id": "The x-user-id header is required.",
+    "not_found": "Notification was not found."
   }
 }

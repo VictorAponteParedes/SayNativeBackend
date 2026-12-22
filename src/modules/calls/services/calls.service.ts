@@ -138,7 +138,16 @@ export class CallsService {
 
     session.status = CallSessionStatus.REJECTED;
     session.endedAt = new Date();
-    return await this.callSessionRepository.save(session);
+    const saved = await this.callSessionRepository.save(session);
+
+    this.eventEmitter.emit('call.rejected', {
+      callId: saved.id,
+      callerId: saved.callerId,
+      receiverId: saved.receiverId,
+      ratePerMinute: saved.ratePerMinute,
+    });
+
+    return saved;
   }
 
   /**
